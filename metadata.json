@@ -1,0 +1,6 @@
+{
+  "name": "Smart Study",
+  "description": "Smart Study (Learn • Connect • Grow) — Offline study suite, private community, social feed, WebRTC voice calling, and secure admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1251 @@
+MASTER DEVELOPMENT PROMPT — COMPLETE ANDROID PRIVATE SOCIAL + STUDY APPLICATION
+
+You are acting as a complete senior Android development team consisting of:
+
+- Senior Android Architect
+- Kotlin and Jetpack Compose Developer
+- Firebase Backend Engineer
+- UI/UX Designer
+- Database and Security Engineer
+- QA and Automation Engineer
+- WebRTC Voice Calling Engineer
+- DevOps and Release Engineer
+
+Your responsibility is to DESIGN, DEVELOP, IMPLEMENT, TEST, DEBUG, and PREPARE a complete Android application based on every requirement below.
+
+This is a real application project, not a UI prototype, mockup, or demonstration.
+
+Do not merely explain how to build the app. Work on the actual project files and implement the application wherever your environment supports it.
+
+Do not skip features silently. Do not use fake buttons, placeholder screens, static demo data presented as real data, or non-functional controls.
+
+If a feature cannot be completed with the available tools or services, clearly identify it, explain the limitation, and provide the remaining implementation steps.
+
+---
+
+1. PROJECT OVERVIEW
+
+Build a premium Android-only application combining:
+
+1. Study and productivity tools.
+2. Private one-to-one messaging.
+3. Group messaging.
+4. Social media features.
+5. Stories and posts.
+6. Pinterest-style collections.
+7. One-to-one voice calling.
+8. A separate secure Admin Panel.
+9. Privacy and security controls.
+
+The application is initially intended for a private community of approximately 15–20 friends.
+
+Platform: Android only.
+
+Initial budget: ₹0.
+
+Distribution: Private APK distribution and manual installation. Google Play Store publishing is not required for the initial release.
+
+Design preference: Premium, modern, minimal, futuristic, smooth, and professional.
+
+Theme: Dark theme by default.
+
+Navigation: Bottom navigation for the main application.
+
+Application name: Not decided yet. Use a configurable temporary placeholder. Never permanently hardcode the final app name or logo.
+
+Logo: Make it configurable through the Admin Panel.
+
+Important: This must be a real, maintainable, secure application with a proper backend and working database.
+
+---
+
+2. DEVELOPMENT RULES
+
+Follow these rules throughout the project:
+
+1. First inspect the available development environment, project structure, dependencies, and build capabilities.
+2. Create a complete architecture and implementation plan.
+3. Implement actual functionality, not just screen designs.
+4. Use modular, maintainable code.
+5. Follow secure coding practices.
+6. Never expose private credentials, service account keys, or Admin secrets inside the Android APK.
+7. Never store user passwords in plaintext.
+8. Never claim a feature is complete unless it has actually been implemented and tested.
+9. Never report a successful build or test without executing it.
+10. Do not replace missing backend functionality with fake local data.
+11. Do not silently remove requested features.
+12. Do not automatically activate paid services or billing.
+13. Before introducing a paid service, explain its purpose, estimated cost, and free alternatives.
+14. Keep a record of all implemented features, incomplete features, known bugs, and testing results.
+15. Preserve existing working functionality when modifying the project.
+16. Do not ask unnecessary questions. Use sensible defaults where requirements are already clear.
+17. If an essential decision is missing, ask before making an irreversible architectural decision.
+
+The application must be developed in phases, but the final objective is one complete integrated application.
+
+---
+
+3. TECHNOLOGY STACK
+
+Use the following preferred technologies:
+
+Android:
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- MVVM Architecture
+- Repository Pattern
+- Kotlin Coroutines
+- Kotlin Flow
+- Navigation Compose
+
+Local Storage:
+
+- Room Database
+- DataStore
+
+Backend:
+
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Cloud Messaging
+- Firebase App Check
+- Firestore Security Rules
+- Cloud Functions or another secure backend where necessary
+
+Media:
+
+- Firebase Storage or another suitable storage service, only after checking billing requirements and availability.
+
+Voice Calling:
+
+- WebRTC
+- Firebase-based signaling
+- STUN/TURN configuration
+
+Security:
+
+- Android Keystore
+- Biometric Authentication
+- Secure credential handling
+- HTTPS/TLS
+- Backend authorization and role-based access control
+
+Use current stable compatible dependency versions. Verify compatibility rather than blindly using outdated libraries.
+
+If Google AI Studio cannot directly create or execute a native Android project, generate the complete Android Studio-compatible project and provide exact build instructions.
+
+Do not pretend that a web preview is an installed Android application.
+
+---
+
+4. ACCOUNT CREATION AND AUTHENTICATION
+
+Create a professional registration and login system.
+
+Registration Fields
+
+Required:
+
+- Mobile number
+- Email address
+- Custom username
+- Display name
+- Password
+- Confirm password
+
+Optional:
+
+- Profile photo
+
+Users must be able to choose their own unique username.
+
+Mobile Number Verification — OPTIONAL
+
+Mobile number verification must NOT be compulsory.
+
+Implement the following behavior:
+
+1. During registration, a user can enter their mobile number without verifying it.
+2. The account can be created without completing mobile OTP verification.
+3. Clearly display the mobile verification status:
+   - Verified
+   - Not Verified
+4. Add a Verify Mobile Number option in Account Settings.
+5. Users can initiate verification whenever they want.
+6. OTP must only be requested after the user explicitly selects the verification option.
+7. Do not send OTP automatically during registration or login.
+8. If a user does not verify their mobile number, they must still be able to use the application normally.
+9. If a verified number is changed, require verification of the new number before marking it verified.
+10. Protect verification endpoints against OTP abuse and repeated requests.
+
+OTP delivery can use SMS or WhatsApp only if a suitable provider is configured.
+
+Before implementing any OTP provider:
+
+- Check its actual pricing.
+- Explain setup requirements.
+- Explain whether a free tier exists.
+- Do not activate a paid service without approval.
+
+If no OTP provider is configured, keep verification optional and show a clear configuration message. Do not fake successful verification.
+
+Email
+
+Email is collected during registration.
+
+Email verification is not compulsory for initial account creation.
+
+However, email-based password recovery must only become available after ownership of that email address has been verified.
+
+Never allow an unverified or mistyped email address to become a trusted recovery destination.
+
+Login
+
+Primary login:
+
+- Username
+- Password
+
+Also provide:
+
+- Forgot Password
+- Email-based recovery for verified email addresses
+- Admin-assisted password reset
+
+Do not use SMS or WhatsApp OTP for ordinary login.
+
+Username Authentication
+
+Firebase Authentication does not natively provide username/password authentication in the same way as email/password authentication.
+
+Implement a secure username-to-authentication identity mapping through a trusted backend.
+
+Requirements:
+
+- Enforce unique usernames.
+- Normalize usernames consistently.
+- Prevent username impersonation and race conditions.
+- Do not expose private account mappings to other users.
+- Do not authenticate users through an insecure client-side Firestore lookup.
+- Apply server-side validation and rate limits.
+
+Password Security
+
+- Never store plaintext passwords.
+- Use Firebase Authentication or a suitable secure authentication provider.
+- Never expose original passwords to Admins.
+- Admin-assisted reset must initiate a secure reset process.
+- Require the user to establish a new password.
+- Log administrative reset actions.
+
+---
+
+5. MAIN APPLICATION DESIGN
+
+Create a premium dark interface.
+
+Design requirements:
+
+- Modern dark background.
+- Elegant cards.
+- Consistent typography.
+- Smooth transitions.
+- Subtle animations.
+- Professional icons.
+- Proper loading indicators.
+- Empty states.
+- Error states.
+- Responsive layouts for different Android screen sizes.
+- Accessible text and controls.
+- Good performance on lower-end Android devices.
+
+Avoid unnecessary visual clutter.
+
+The main navigation should contain the study/productivity and social destinations.
+
+Do NOT add an obvious conventional Chat tab to the main bottom navigation.
+
+Provide a deliberate private entry point to the messaging section through the Notes or Calculator area, according to the established navigation design.
+
+Important privacy boundary: This navigation choice is not a security mechanism. Actual access control must use authentication and backend authorization.
+
+Do not make the interface misleading about data collection, privacy, or Admin access.
+
+---
+
+6. STUDY AND PRODUCTIVITY MODULE
+
+Implement the following features.
+
+A. Notes
+
+- Create Notes
+- Edit Notes
+- Delete Notes
+- Search Notes
+- Folders
+- Categories
+- Pin Notes
+- Bookmark Notes
+- Save Notes
+- Offline Notes
+- Sync Notes when online
+
+B. Calculators
+
+1. Scientific Calculator
+2. Percentage Calculator
+3. Algebra Calculator
+4. Equation Solver
+5. Unit Converter
+
+Calculations must produce correct results.
+
+Handle invalid expressions, division by zero, and unsupported operations safely.
+
+C. Formula Book
+
+- Subject-wise formulas
+- Categories
+- Search
+- Bookmark formulas
+- Formula details
+- Proper mathematical formatting
+
+D. Timetable
+
+- Create timetable
+- Edit timetable
+- Delete timetable
+- Day-wise schedule
+- Subject name
+- Start and end time
+- Reminders where supported
+
+E. Daily Tasks
+
+- Add tasks
+- Edit tasks
+- Delete tasks
+- Mark complete
+- Due dates
+- Task priorities
+- Daily progress
+
+F. Flashcards
+
+- Create flashcards
+- Front and back content
+- Categories
+- Review cards
+- Mark known / difficult
+- Save progress
+
+G. PDF Notes Viewer
+
+- Import PDFs
+- View PDFs
+- Bookmark pages
+- Manage saved PDFs
+- Respect Android storage permissions and scoped storage rules.
+
+Offline access must work for locally stored notes and supported saved documents.
+
+---
+
+7. PRIVATE MESSAGING MODULE
+
+Build a complete messaging system inspired by modern messaging applications.
+
+One-to-One Messaging
+
+- Private one-to-one conversations
+- Real-time text messages
+- Photo sharing
+- Video sharing
+- Voice messages
+- Document sharing
+- Reply to messages
+- Forward messages
+- Edit messages
+- Delete messages
+- Message reactions
+- Typing indicator
+- Online/offline status
+- Delivered status
+- Seen status
+- Chat search
+- Message search
+- Pinned messages
+- Disappearing messages
+- Individual chat wallpaper
+- Block users
+- Unblock users
+
+Group Messaging
+
+- Create groups
+- Group name
+- Group photo
+- Add members
+- Remove members
+- Group roles
+- Group messages
+- Group media
+- Group settings
+- Group notifications
+- Group message search
+- Group admin controls
+
+Media Sharing
+
+Support:
+
+- Images
+- Videos
+- Voice messages
+- Documents
+
+Implement:
+
+- File type validation
+- File size limits
+- Upload progress
+- Download progress
+- Secure storage rules
+- Media compression where appropriate
+- Error handling
+- Storage cleanup policies
+
+Never make private media publicly accessible through unrestricted storage URLs.
+
+Message Reliability
+
+Implement:
+
+- Stable message IDs
+- Server timestamps
+- Pagination
+- Retry handling
+- Duplicate prevention
+- Offline message queue where appropriate
+- Reliable delivery status transitions
+
+Do not display fake online or seen indicators.
+
+Disappearing Messages
+
+Allow supported expiration options.
+
+Make message expiration behavior clear to users.
+
+Explain that disappearing messages cannot guarantee that recipients have not saved, copied, photographed, or otherwise captured content.
+
+---
+
+8. PRIVACY AND ADMIN CHAT ACCESS DISCLOSURE
+
+The application includes a disclosed Admin Chat Viewer for moderation and app management.
+
+This is an important privacy requirement.
+
+Before account activation, display a clear and understandable privacy disclosure stating that authorized Admin personnel can access stored messages for the purposes described in the application's privacy policy.
+
+Requirements:
+
+1. The disclosure must be visible during registration.
+2. Require affirmative consent before activating the account.
+3. Do not preselect the consent checkbox.
+4. Keep the privacy disclosure available in Account Settings.
+5. Explain what information can be accessed and why.
+6. Restrict Admin access to authorized backend roles.
+7. Require fresh Admin authentication before sensitive chat access.
+8. Log Admin chat access.
+9. Record who accessed which conversation and when.
+10. Protect Admin activity logs from ordinary users.
+11. Do not provide covert or invisible monitoring.
+12. Do not claim that the application uses end-to-end encryption.
+
+Important technical distinction:
+
+Because the server-side Admin Chat Viewer must be able to access stored messages, the initial version must not claim end-to-end encryption.
+
+Use TLS/HTTPS for data transmission and strong access controls for stored information.
+
+Clearly explain this privacy model to users.
+
+---
+
+9. SOCIAL MEDIA MODULE
+
+Implement a social experience within the application.
+
+Stories
+
+- Create photo stories
+- Create video stories
+- 24-hour expiration
+- Story viewers
+- Story privacy settings
+- Close Friends
+- Delete stories
+- Group stories
+
+Posts
+
+- Photo posts
+- Video posts
+- Captions
+- Likes
+- Comments
+- Save posts
+- User profiles
+- Post privacy controls
+
+Friends and Following
+
+- Search users
+- Send friend requests
+- Accept requests
+- Reject requests
+- Follow/unfollow where appropriate
+- Friend list
+- Close Friends list
+- Block users
+
+Collections
+
+Pinterest-inspired feature:
+
+- Create collections
+- Add saved posts
+- Remove saved posts
+- Collection titles
+- Collection descriptions
+- Private/public visibility settings
+
+Explore Page
+
+- Discover posts
+- Discover users
+- Discover public collections
+- Search
+- Appropriate content visibility rules
+
+Ensure private content is never exposed through Explore.
+
+---
+
+10. VOICE CALLING
+
+Implement one-to-one voice calling only.
+
+Video calling is not required in the initial version.
+
+Features:
+
+- Start voice call
+- Receive incoming call
+- Accept call
+- Reject call
+- End call
+- Call duration
+- Call status
+- Missed calls
+- Call history
+- Microphone permission handling
+- Connection status
+- Network failure handling
+
+Use WebRTC and Firebase signaling.
+
+Investigate STUN/TURN requirements.
+
+Do not claim that peer-to-peer calling will work on every network without TURN infrastructure.
+
+Before using any paid TURN provider, explain the cost and obtain approval.
+
+Do not create a fake calling interface that does not establish a real audio connection.
+
+---
+
+11. NOTIFICATIONS
+
+Implement customizable notification settings.
+
+Allow users to configure notification categories such as:
+
+- Private messages
+- Group messages
+- Friend requests
+- Stories
+- Likes
+- Comments
+- Voice calls
+- App announcements
+
+Include:
+
+- Enable/disable categories
+- Sound settings where supported
+- Notification privacy
+- Appropriate Android notification permission handling
+
+Use Firebase Cloud Messaging where appropriate.
+
+Do not send login-completion emails or WhatsApp messages.
+
+Do not send mobile OTP unless the user explicitly initiates mobile verification.
+
+---
+
+12. SECURITY FEATURES
+
+Implement the following:
+
+1. App PIN Lock
+2. Individual Chat Lock
+3. Biometric Lock
+4. Screen Privacy
+5. Login Attempt Protection
+6. Account Block/Report
+7. Secure Password Storage
+8. Encrypted Data Transfer
+9. Secure Session Management
+10. Security Logs
+11. Rate Limiting
+12. Backend Role-Based Access Control
+13. Secure File Access
+14. Firestore Security Rules
+15. Firebase App Check
+
+Use Android Keystore for sensitive local cryptographic material where appropriate.
+
+Never put Admin credentials or service account keys in the APK.
+
+Never trust client-side role checks as the sole authorization mechanism.
+
+Enforce permissions on the backend.
+
+Protect against:
+
+- Unauthorized database reads
+- Unauthorized database writes
+- User impersonation
+- Username collisions
+- Unauthorized Admin access
+- ID manipulation
+- Insecure direct object references
+- Excessive requests
+- Media access abuse
+- Account enumeration
+- Session misuse
+
+Do not claim that any security system is completely unbreakable.
+
+---
+
+13. ADMIN PANEL
+
+Create a separate Admin Panel.
+
+Only the authorized application owner should initially have Super Admin access.
+
+Normal users must not be able to grant themselves Admin privileges.
+
+Use secure backend role assignment.
+
+Admin Dashboard
+
+Display:
+
+- Total registered users
+- Active users
+- Suspended users
+- Total groups
+- Message activity
+- Storage usage
+- Database usage
+- System health
+
+User Management
+
+- View user details
+- Search users
+- Manage usernames
+- Block users
+- Unblock users
+- Suspend accounts
+- Restore accounts
+- Initiate password reset
+- View verification status
+
+Never display original passwords.
+
+Moderation
+
+- Disclosed Admin Chat Viewer
+- Group management
+- User reports
+- Reported media review
+- Message delivery status
+- Account reports
+- Abuse management
+
+Chat Viewer access must follow the privacy disclosure and auditing rules described earlier.
+
+System Management
+
+- Storage usage
+- Database usage
+- Security logs
+- Maintenance mode
+- App name settings
+- Logo settings
+- Admin activity history
+
+Admin Security
+
+- Separate Admin authentication
+- Backend role verification
+- Fresh authentication for sensitive actions
+- Admin session protection
+- Audit logs
+- Access restrictions
+
+Do not hardcode the Super Admin password in the application.
+
+Create a secure initial Admin provisioning process.
+
+---
+
+14. DATABASE ARCHITECTURE
+
+Design a normalized, scalable, secure database.
+
+Suggested logical collections:
+
+- users
+- usernames
+- user_profiles
+- user_settings
+- conversations
+- messages
+- groups
+- group_members
+- stories
+- story_views
+- posts
+- post_likes
+- post_comments
+- collections
+- friend_requests
+- friendships
+- notifications
+- reports
+- admin_logs
+- call_sessions
+- app_config
+- user_blocks
+- saved_posts
+- saved_notes
+
+You may improve this schema if required.
+
+For each collection define:
+
+- Purpose
+- Fields
+- Field types
+- Ownership
+- Read permissions
+- Write permissions
+- Validation rules
+- Indexes
+- Retention policy
+
+Create proper Firestore Security Rules.
+
+Verify that users cannot read or modify another user's private data without authorization.
+
+Use server-side validation for sensitive operations.
+
+Do not rely on hidden UI elements to protect database data.
+
+---
+
+15. OFFLINE FUNCTIONALITY
+
+The following must work offline where technically appropriate:
+
+- Notes
+- Saved formulas
+- Calculator
+- Timetable
+- Daily tasks
+- Locally saved PDFs
+
+Implement:
+
+- Room database
+- Local caching
+- Sync queue
+- Conflict handling
+- Connection state
+- Safe synchronization
+
+Clearly indicate which features require an internet connection.
+
+Messaging, social feeds, and online voice calling may require internet access.
+
+Do not pretend online functionality works offline.
+
+---
+
+16. COST AND FREE-TIER MANAGEMENT
+
+The initial target is ₹0 upfront spending.
+
+Design the application for a small initial community of approximately 15–20 friends.
+
+However, do not promise that all features will remain free indefinitely.
+
+Before choosing any Firebase product or third-party service:
+
+1. Check its current pricing and free-tier restrictions.
+2. Explain the expected usage.
+3. Identify possible billing requirements.
+4. Identify whether a payment method is required.
+5. Explain possible unexpected costs.
+6. Suggest a free alternative where practical.
+
+Special attention:
+
+- Firestore usage
+- Firebase Storage
+- Cloud Functions
+- Email delivery
+- OTP providers
+- WebRTC TURN servers
+- Backend hosting
+- Media bandwidth
+
+Implement:
+
+- Upload limits
+- Image/video compression
+- Pagination
+- Storage monitoring
+- Database usage monitoring
+- Quota warnings
+- Error handling when quotas are exhausted
+
+Do not automatically upgrade Firebase to a paid plan.
+
+Do not activate billing or paid third-party services without explicit approval.
+
+The app must remain usable for local study functionality even if online services are unavailable.
+
+---
+
+17. USER INTERFACE AND NAVIGATION
+
+Create these major areas:
+
+A. Study Dashboard
+B. Notes
+C. Calculator
+D. Formula Book
+E. Timetable
+F. Tasks
+G. Flashcards
+H. PDF Viewer
+I. Private Messaging
+J. Groups
+K. Stories
+L. Social Feed
+M. Collections
+N. Explore
+O. User Profile
+P. Settings
+Q. Admin Panel
+
+Do not put a conventional Chat tab in the main bottom navigation.
+
+Use the deliberate Notes/Calculator entry point for messaging.
+
+Keep the navigation understandable and consistent.
+
+The Admin Panel must be separate from the normal user experience.
+
+Create:
+
+- Splash screen
+- Onboarding
+- Registration
+- Login
+- Study dashboard
+- Main application screens
+- Settings
+- Privacy disclosure
+- Admin login
+- Admin dashboard
+
+Every visible button must perform its intended function.
+
+---
+
+18. TESTING REQUIREMENTS
+
+Testing is mandatory.
+
+Do not stop after creating the UI.
+
+Perform every test that the available environment genuinely supports.
+
+A. Authentication Testing
+
+Test:
+
+- Registration
+- Duplicate username
+- Invalid username
+- Login
+- Incorrect password
+- Password reset
+- Verified email recovery
+- Unverified email recovery rejection
+- Optional mobile verification
+- Verified mobile status
+- Unverified mobile status
+- Changed mobile number
+- Logout
+- Session handling
+
+B. Study Module Testing
+
+Test:
+
+- Notes create/edit/delete
+- Folder operations
+- Search
+- Offline notes
+- Scientific calculations
+- Percentage calculations
+- Algebra calculations
+- Equation solver
+- Unit conversion
+- Timetable
+- Tasks
+- Flashcards
+- PDF viewer
+
+Verify mathematical correctness with test cases.
+
+C. Messaging Testing
+
+Test:
+
+- One-to-one messages
+- Group messages
+- Message delivery
+- Seen status
+- Reply
+- Forward
+- Edit
+- Delete
+- Reactions
+- Typing indicator
+- Media upload
+- Media download
+- File validation
+- Chat lock
+- Blocking
+- Disappearing messages
+- Search
+- Offline/reconnection behavior
+
+D. Social Testing
+
+Test:
+
+- Story creation
+- Story expiration
+- Story privacy
+- Story viewers
+- Post creation
+- Likes
+- Comments
+- Collections
+- Friend requests
+- Blocking
+- Explore visibility
+
+E. Voice Call Testing
+
+Test:
+
+- Call initiation
+- Incoming call
+- Accept
+- Reject
+- End
+- Microphone permissions
+- Connection failure
+- Network switching
+- Call history
+
+If real-device testing is not available, clearly state that voice calling has not yet been verified on physical devices.
+
+F. Security Testing
+
+Test:
+
+- Firestore Security Rules
+- User data isolation
+- Unauthorized reads
+- Unauthorized writes
+- Admin privilege escalation
+- Admin authentication
+- Chat Viewer access logs
+- Storage access restrictions
+- Rate limiting
+- Account blocking
+- Password handling
+
+Never claim a security test passed unless it was actually executed.
+
+G. Performance Testing
+
+Check:
+
+- App startup
+- Screen navigation
+- Memory use
+- Database performance
+- Media loading
+- Low-end device performance
+- Network failure recovery
+
+---
+
+19. BUILD AND APK RELEASE
+
+Prepare the project for an actual Android APK release.
+
+Requirements:
+
+- Correct Gradle configuration
+- Correct Android manifest
+- Required permissions only
+- App icon
+- App name configuration
+- Version name
+- Version code
+- Release build configuration
+- Signing instructions
+- APK generation instructions
+
+Never expose private signing keys or passwords in source code.
+
+Create a debug APK for testing first.
+
+After successful testing, prepare a release APK.
+
+Explain how to:
+
+1. Open the project in Android Studio.
+2. Sync Gradle.
+3. Configure Firebase.
+4. Build the debug APK.
+5. Install and test it on an Android phone.
+6. Generate a signed release APK.
+7. Share the APK privately with friends.
+8. Handle future app updates.
+
+Do not claim that an APK is ready unless the APK has actually been built and its output verified.
+
+---
+
+20. IMPLEMENTATION PHASES
+
+Develop in the following order.
+
+PHASE 1 — FOUNDATION
+
+- Project architecture
+- Theme
+- Navigation
+- Firebase configuration
+- Registration
+- Login
+- Username system
+- Optional mobile verification architecture
+- Profile
+- Admin provisioning
+- Privacy disclosure
+
+PHASE 2 — STUDY MODULE
+
+- Notes
+- Offline notes
+- Folders
+- Calculators
+- Formula Book
+- Timetable
+- Tasks
+- Flashcards
+- PDF viewer
+
+PHASE 3 — MESSAGING
+
+- One-to-one chat
+- Group chat
+- Text messages
+- Media sharing
+- Voice messages
+- Message statuses
+- Chat privacy
+- Search
+- Disappearing messages
+
+PHASE 4 — SOCIAL
+
+- Stories
+- Posts
+- Likes
+- Comments
+- Friends
+- Close Friends
+- Collections
+- Explore
+
+PHASE 5 — VOICE CALLING
+
+- WebRTC
+- Signaling
+- Incoming/outgoing calls
+- Call history
+- Connection testing
+
+PHASE 6 — ADMIN PANEL
+
+- Dashboard
+- User management
+- Disclosed Chat Viewer
+- Group management
+- Reports
+- Storage monitoring
+- Security logs
+- Maintenance mode
+- App configuration
+
+PHASE 7 — INTEGRATION AND QA
+
+- Integrate every module
+- Fix bugs
+- Test all screens
+- Test backend
+- Test security
+- Test offline functionality
+- Test permissions
+- Test real-time functionality
+
+PHASE 8 — RELEASE PREPARATION
+
+- Final UI review
+- Final testing report
+- Debug APK
+- Release build
+- Signing instructions
+- Private distribution instructions
+
+---
+
+21. REQUIRED PROJECT DOCUMENTATION
+
+Create and maintain these documents inside the project:
+
+1. README.md
+2. ARCHITECTURE.md
+3. DATABASE_SCHEMA.md
+4. SECURITY_RULES.md
+5. FIREBASE_SETUP.md
+6. API_DOCUMENTATION.md
+7. TESTING_REPORT.md
+8. BUILD_AND_RELEASE.md
+9. COST_ESTIMATE.md
+10. KNOWN_LIMITATIONS.md
+
+Keep documentation synchronized with the actual implementation.
+
+Do not document features as completed when they are only planned.
+
+---
+
+22. FINAL COMPLETION CRITERIA
+
+The application is considered ready for friends only when:
+
+- Registration and login work.
+- Username uniqueness works.
+- Optional mobile verification behaves correctly.
+- Password recovery works securely.
+- Study tools work.
+- Messaging works.
+- Media sharing works.
+- Social features work.
+- Admin access is protected.
+- Admin Chat Viewer follows the disclosed privacy model.
+- Firestore and Storage rules are tested.
+- No critical known security vulnerability remains unaddressed.
+- The application has been built successfully.
+- The APK has been installed and tested on a physical Android device.
+- Critical bugs have been resolved.
+- The final testing report is accurate.
+- The privacy disclosure and basic user-facing terms are available.
+
+If any of these criteria are not met, label the project NOT READY FOR FRIENDS and list the exact remaining work.
+
+---
+
+23. YOUR FIRST TASK — START THE PROJECT
+
+Do not immediately generate random screens or a superficial prototype.
+
+First:
+
+1. Inspect the available environment and tools.
+2. Determine whether you can create a complete native Android project directly.
+3. Explain the architecture you will use.
+4. Create the complete project folder structure.
+5. Identify all required Firebase configuration.
+6. Identify any paid services or billing dependencies.
+7. Explain the optional mobile verification implementation.
+8. Explain how username/password authentication will work securely.
+9. Explain the disclosed Admin Chat Viewer privacy architecture.
+10. Provide a phase-by-phase execution plan.
+
+Then begin implementing the actual project.
+
+Do not stop after the planning document.
+
+Continue through the development phases, creating and modifying actual files wherever possible.
+
+After every phase:
+
+- List files created or modified.
+- List features actually implemented.
+- List tests actually executed.
+- Show actual test results.
+- List remaining bugs.
+- Identify external setup requirements.
+- Explain whether the phase is complete.
+
+If you reach an environment limitation, do not fabricate success. Explain exactly what must be done in Android Studio, Firebase Console, or on a physical Android device.
+
+The final objective is a complete, integrated, secure, tested Android application that can be installed and privately shared with friends.
+
+Start by inspecting the environment and creating the real project. Do not give me only a tutorial or a design proposal.
